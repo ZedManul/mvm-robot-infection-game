@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d3vsb45n3duxn"]
+
+[ext_resource type="Shader" uid="uid://dx5mu5jun68u6" path="res://systems/vfx sys/pixel_good.gdshader" id="1_ksgmm"]
+
+[resource]
+shader = ExtResource("1_ksgmm")

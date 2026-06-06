@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cohy2sk0xyu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dv0du"]
+radius = 6.0
+
+[node name="StrikerEnemy" type="CharacterBody2D" unique_id=485111979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1500336981]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_dv0du")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=530625937]
+color = Color(0.81104237, 0.81104237, 0.81104237, 1)
+polygon = PackedVector2Array(-5, 0, -2, 0, 0, -5, 2, 0, 5, 0, 6, -5, 6, -25, 2, -30, -2, -30, -6, -25, -6, -5)
+
+[node name="Polygon2D" type="Polygon2D" parent="Polygon2D" unique_id=1180825777]
+color = Color(0.7452467, 0.17812619, 0.41949975, 1)
+polygon = PackedVector2Array(7, -25, 1, -25, 1, -22, 7, -20)

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://buokpyrwk012a"]
+
+[ext_resource type="Script" uid="uid://0ia0haiip6er" path="res://entities/player/infection_no_shell.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://0xvqxqaaf7vj" path="res://systems/combat/hurtbox.gd" id="2_abrql"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sfv1e"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_abrql"]
+radius = 4.0
+
+[node name="InfectionNoShell" type="CharacterBody2D" unique_id=1256636473]
+collision_layer = 2
+script = ExtResource("1_symyc")
+team = 0
+infectable = false
+max_hp = 3.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=968211190]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(4, 0, 5, -5, 3, -9, 0, -10, -3, -9, -5, -5, -4, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="Polygon2D" unique_id=1738880363]
+color = Color(1, 0.77636147, 0.09147962, 1)
+polygon = PackedVector2Array(3, -8, 0, -5, 3, -2, 5, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2091884183]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_sfv1e")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1943636552 node_paths=PackedStringArray("character")]
+position = Vector2(0, -5)
+script = ExtResource("2_abrql")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://0xvqxqaaf7vj"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1905606948]
+shape = SubResource("CircleShape2D_abrql")
+debug_color = Color(0, 0.6431373, 0.30980393, 0.41960785)

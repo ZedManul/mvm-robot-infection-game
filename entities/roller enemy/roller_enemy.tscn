@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dnhdwift0htia"]
+
+[ext_resource type="Script" uid="uid://dtrrms2qbm30w" path="res://entities/roller enemy/roller_enemy.gd" id="1_px6wn"]
+[ext_resource type="Script" uid="uid://cg0pk3ru5nja6" path="res://systems/combat/hitbox.gd" id="2_e7f5q"]
+[ext_resource type="Script" uid="uid://0xvqxqaaf7vj" path="res://systems/combat/hurtbox.gd" id="3_uvng2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ug3p1"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_px6wn"]
+radius = 96.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e7f5q"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvng2"]
+radius = 5.0990195
+
+[node name="RollerEnemy" type="CharacterBody2D" unique_id=185486818]
+collision_layer = 2
+script = ExtResource("1_px6wn")
+metadata/_custom_type_script = "uid://2pbu3v76ewyp"
+
+[node name="Visual" type="Node2D" parent="." unique_id=222449762]
+modulate = Color(0.84387, 0.84387004, 0.84387, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Visual" unique_id=1813165182]
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Visual" unique_id=677901755]
+rotation = -0.5235988
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D3" type="Polygon2D" parent="Visual" unique_id=537877363]
+rotation = -1.0471976
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D4" type="Polygon2D" parent="Visual" unique_id=1281329394]
+rotation = -1.5707964
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D5" type="Polygon2D" parent="Visual" unique_id=1698608453]
+rotation = -2.0943952
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D6" type="Polygon2D" parent="Visual" unique_id=557801316]
+rotation = -2.6179938
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D7" type="Polygon2D" parent="Visual" unique_id=837943412]
+rotation = -3.1415927
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D8" type="Polygon2D" parent="Visual" unique_id=1296327288]
+rotation = -3.6651917
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D9" type="Polygon2D" parent="Visual" unique_id=1088641125]
+rotation = -4.1887903
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D10" type="Polygon2D" parent="Visual" unique_id=2031865703]
+rotation = -4.712389
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D11" type="Polygon2D" parent="Visual" unique_id=1090525249]
+rotation = -5.2359877
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D12" type="Polygon2D" parent="Visual" unique_id=1164862440]
+rotation = -5.759587
+polygon = PackedVector2Array(-2, -5, 2, -7, 1, -5, 1, -4, -2, -4)
+
+[node name="Polygon2D13" type="Polygon2D" parent="Visual" unique_id=499692661]
+polygon = PackedVector2Array(0, 0, 2, -2, 4, 0, 2, 2)
+
+[node name="InfectionMark" type="Node2D" parent="Visual" unique_id=1416290805]
+unique_name_in_owner = true
+visible = false
+
+[node name="Polygon2D" type="Polygon2D" parent="Visual/InfectionMark" unique_id=1092437083]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(1, -1, 6, 0, 1, 1, 0, 6, -1, 1, -6, 0, -1, -1, 0, -6)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Visual/InfectionMark" unique_id=169154143]
+position = Vector2(-3, 0)
+color = Color(0.8503712, 0.68320906, 0, 1)
+polygon = PackedVector2Array(1, 0, 3, -2, 5, 0, 3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280994381]
+shape = SubResource("CircleShape2D_ug3p1")
+
+[node name="WallCheckLeft" type="RayCast2D" parent="." unique_id=1110686085]
+unique_name_in_owner = true
+position = Vector2(-7, -5)
+rotation = 1.5707964
+target_position = Vector2(10, 0)
+hit_from_inside = true
+
+[node name="WallCheckRight" type="RayCast2D" parent="." unique_id=1091850415]
+unique_name_in_owner = true
+position = Vector2(7, -5)
+rotation = 1.5707964
+target_position = Vector2(10, 0)
+hit_from_inside = true
+
+[node name="AggroRange" type="Area2D" parent="." unique_id=321657510]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroRange" unique_id=974550243]
+shape = SubResource("CircleShape2D_px6wn")
+debug_color = Color(0.8699242, 0.00030514895, 0.79811794, 0.007843138)
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1338261928]
+unique_name_in_owner = true
+script = ExtResource("2_e7f5q")
+enabled = true
+damage = 1.0
+fixed_knockback = true
+knockback = Vector2(0, -100)
+dynamic_knockback = true
+knockback_strength = 100.0
+ignored_teams = Array[int]([1])
+metadata/_custom_type_script = "uid://cg0pk3ru5nja6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1465329008]
+shape = SubResource("CircleShape2D_e7f5q")
+debug_color = Color(0.9435342, 7.315874e-06, 0.6115657, 0.28627452)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=157508340 node_paths=PackedStringArray("character")]
+script = ExtResource("3_uvng2")
+character = NodePath("..")
+invincibility_time = 0.4
+metadata/_custom_type_script = "uid://0xvqxqaaf7vj"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=769053778]
+shape = SubResource("CircleShape2D_uvng2")
+debug_color = Color(0, 0.6431373, 0.30980393, 0.41960785)

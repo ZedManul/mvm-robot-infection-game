@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://5u3xk35rw82l"]
+
+[ext_resource type="Script" uid="uid://b4eckcf2rk7xa" path="res://entities/player/infection_spike.gd" id="1_gseia"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tnw33"]
+radius = 3.0
+height = 44.0
+
+[node name="InfectionSpike" type="Area2D" unique_id=1195983648]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gseia")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1227358678]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 4, 41, 0, 0, -4, -4, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=137862984]
+position = Vector2(19, 0)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_tnw33")
