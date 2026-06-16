@@ -19,6 +19,11 @@ radius = 5.0990195
 [node name="RollerEnemy" type="CharacterBody2D" unique_id=185486818]
 collision_layer = 2
 script = ExtResource("1_px6wn")
+max_hp = 3.0
+move_speed = 120.0
+move_accel_frames = 30
+move_decel_frames = 6
+jump_height = 0.5
 metadata/_custom_type_script = "uid://2pbu3v76ewyp"
 
 [node name="Visual" type="Node2D" parent="." unique_id=222449762]

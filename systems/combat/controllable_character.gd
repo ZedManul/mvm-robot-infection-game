@@ -7,7 +7,7 @@ enum Team {
 	ENVIRONMENT
 }
 
-@onready var infect_no_shell: PackedScene = load("res://entities/player/infection_no_shell.tscn")
+@onready var infect_no_shell: PackedScene = load("res://entities/player/naked_infector.tscn")
 @onready var infect_spike_scene: PackedScene = load("res://entities/player/infection_spike.tscn")
 const infect_cooldown_frames_max: int = 60
 var infect_cooldown_frames: int = infect_cooldown_frames_max
@@ -25,18 +25,29 @@ var coyote_frames: int
 const jump_buffer_frames_max: int = 6
 var jump_buffer_frames: int
 
-var move_speed: float = 80.0:
+@export var move_speed: float = 80.0:
 	set(value):
 		move_speed = value
 		move_accel = calc_move_accel()
-var move_accel_frames: int = 10:
+		move_decel = calc_move_decel()
+@export var move_accel_frames: int = 10:
 	set(value):
 		move_accel_frames = value
 		move_accel = calc_move_accel()
 var move_accel: float = calc_move_accel()
-
 func calc_move_accel() -> float:
 	return move_speed / move_accel_frames
+
+@export var move_decel_frames: int = 4:
+	set(value):
+		move_decel_frames = value
+		move_decel = calc_move_decel()
+var move_decel: float = calc_move_decel()
+func calc_move_decel() -> float:
+	return move_speed/move_decel_frames
+
+
+var facing_orient: float = 1.0
 
 
 var input_dir: Vector2
@@ -51,11 +62,11 @@ var prev_input_infect: bool
 
 const tile_size: float = 16.0
 
-var gravity = 10.0:
+@export var gravity = 10.0:
 	set(value):
 		gravity = value
 		jump_velocity = calc_jump_velocity()
-var jump_height: float = 1.5:
+@export var jump_height: float = 1.5:
 	set(value):
 		jump_height = value
 		jump_velocity = calc_jump_velocity()
@@ -63,7 +74,7 @@ var jump_velocity: float = calc_jump_velocity()
 func calc_jump_velocity() -> float:
 	return sqrt(2.0*gravity*jump_height*tile_size) * sqrt(Engine.physics_ticks_per_second)
 
-var jump_reduction: float = 0.5
+@export var jump_reduction: float = 0.5
 var jump_reduced: bool = false
 
 
@@ -76,7 +87,8 @@ func process_control() -> void:
 	if GlobalRefs.player_node == self:
 		input_dir = Vector2(Input.get_axis("mov_left","mov_right"),Input.get_axis("mov_up","mov_down"))
 		input_jump = Input.is_action_pressed("mov_jump")
-		input_infect = Input.is_action_just_pressed("mov_infect")
+		input_infect = Input.is_action_pressed("mov_infect")
+		input_atk = Input.is_action_pressed("mov_primary")
 	else:
 		enemy_logic()
 	
@@ -113,7 +125,17 @@ func process_gravity() -> void:
 	velocity.y += gravity
 
 func process_run() -> void:
-	velocity.x = move_toward(velocity.x, input_dir.x * move_speed, move_accel)
+	if sign(velocity.x) == -sign(input_dir.x * move_speed) || is_zero_approx(input_dir.x):
+		velocity.x = move_toward(velocity.x, 0.0, move_decel)
+	else: 
+		velocity.x = move_toward(velocity.x, input_dir.x * move_speed, move_accel)
+
+
+func process_orient() -> void:
+	if (input_dir.x * facing_orient < 0.0):
+		scale.x *= -1.0
+		facing_orient *= -1.0
+
 
 func process_hp() -> void:
 	if hp > 0.0: return
@@ -122,7 +144,7 @@ func process_hp() -> void:
 
 func die() -> void:
 	if GlobalRefs.player_node == self: 
-		var bare_infection: InfectionNoShell = infect_no_shell.instantiate()
+		var bare_infection: NakedInfector = infect_no_shell.instantiate()
 		get_parent().add_child(bare_infection)
 		bare_infection.global_position = global_position
 		

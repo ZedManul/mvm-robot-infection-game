@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c6o6wlb8e61n8"]
+
+[ext_resource type="Script" uid="uid://ceju5uow72cml" path="res://entities/sniper enemy/sniper_enemy.gd" id="1_sjaso"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sjaso"]
+radius = 6.0
+height = 22.0
+
+[node name="SniperEnemy" type="CharacterBody2D" unique_id=1781030657]
+collision_layer = 2
+script = ExtResource("1_sjaso")
+max_hp = 6.0
+metadata/_custom_type_script = "uid://2pbu3v76ewyp"
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1663746471]
+polygon = PackedVector2Array(-6, 0, -4, -3, -6, -9, -6, -13, -1, -13, -1, -22, 4, -22, 6, -10, 7, -5, 5, 0, 0, 0, 3, -4, 1, -10, 0, -10, 0, -3, -1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242917890]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_sjaso")
+
+[node name="Gun" type="Node2D" parent="." unique_id=13358789]
+unique_name_in_owner = true
+position = Vector2(-1, -16)
+
+[node name="Polygon2D" type="Polygon2D" parent="Gun" unique_id=745259079]
+position = Vector2(-1, 16)
+color = Color(0.5879657, 0.5879657, 0.5879657, 1)
+polygon = PackedVector2Array(-8, -15, -7, -14, 18, -14, 19, -15, 32, -15, 32, -16, 33, -17, 10, -17, 7, -20, -12, -20, -10, -18, -10, -17, -12, -15)

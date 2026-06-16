@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buokpyrwk012a"]
 
-[ext_resource type="Script" uid="uid://0ia0haiip6er" path="res://entities/player/infection_no_shell.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://0ia0haiip6er" path="res://entities/player/naked_infector.gd" id="1_symyc"]
 [ext_resource type="Script" uid="uid://0xvqxqaaf7vj" path="res://systems/combat/hurtbox.gd" id="2_abrql"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sfv1e"]
@@ -9,7 +9,7 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_abrql"]
 radius = 4.0
 
-[node name="InfectionNoShell" type="CharacterBody2D" unique_id=1256636473]
+[node name="NakedInfector" type="CharacterBody2D" unique_id=1256636473]
 collision_layer = 2
 script = ExtResource("1_symyc")
 team = 0
@@ -32,6 +32,7 @@ shape = SubResource("CircleShape2D_sfv1e")
 position = Vector2(0, -5)
 script = ExtResource("2_abrql")
 character = NodePath("..")
+invincibility_time = 0.4
 metadata/_custom_type_script = "uid://0xvqxqaaf7vj"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1905606948]

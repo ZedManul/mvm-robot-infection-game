@@ -1,9 +1,10 @@
-class_name InfectionNoShell extends ControllableCharacter
+class_name NakedInfector extends ControllableCharacter
 
 func _ready() -> void:
 	GlobalRefs.player_node = self
 
 func _physics_process(delta: float) -> void:
+	process_orient()
 	process_control()
 	process_gravity()
 	process_hp()
